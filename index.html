@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Neon Pulse • 2026</title>
+  <style>
+    :root {
+      --bg: #0d001a;
+      --accent: #00f0ff;
+      --accent-dark: #00b7eb;
+      --text: #f0f0ff;
+      --text-muted: #b0b0ff;
+      --card: rgba(20, 10, 40, 0.65);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-image: 
+        radial-gradient(circle at 15% 50%, rgba(0,240,255,0.08) 0%, transparent 25%),
+        radial-gradient(circle at 85% 30%, rgba(180,0,255,0.06) 0%, transparent 35%);
+    }
+
+    /* Animated background grid */
+    .grid-bg {
+      position: fixed;
+      inset: 0;
+      background: 
+        linear-gradient(to right, rgba(0,240,255,0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0,240,255,0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+      z-index: -2;
+      animation: drift 120s linear infinite;
+    }
+
+    @keyframes drift {
+      0% { transform: translate(0, 0); }
+      100% { transform: translate(-60px, -60px); }
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 100;
+      padding: 1.4rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      backdrop-filter: blur(12px);
+      background: rgba(10, 5, 30, 0.55);
+      border-bottom: 1px solid rgba(0,240,255,0.12);
+      transition: all 0.4s ease;
+    }
+
+    header.scrolled {
+      padding: 1rem 5%;
+      background: rgba(10, 5, 30, 0.78);
+    }
+
+    .logo {
+      font-size: 1.6rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, #00f0ff, #c300ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -1px;
+    }
+
+    nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      margin-left: 2.2rem;
+      font-weight: 500;
+      transition: all 0.3s;
+      position: relative;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: var(--accent);
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: -6px;
+      left: 0;
+      background: var(--accent);
+      transition: width 0.35s ease;
+    }
+
+    nav a:hover::after,
+    nav a.active::after {
+      width: 100%;
+    }
+
+    main {
+      padding-top: 140px;
+      padding-bottom: 80px;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 4vh 5% 10vh;
+      min-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    .hero h1 {
+      font-size: clamp(3.8rem, 12vw, 9.5rem);
+      font-weight: 800;
+      line-height: 0.92;
+      margin-bottom: 1.5rem;
+      background: linear-gradient(140deg, #00f0ff 10%, #c300ff 50%, #ff00aa 90%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: glow 4s ease-in-out infinite alternate;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 20px rgba(0,240,255,0.5); }
+      to   { text-shadow: 0 0 60px rgba(195,0,255,0.7), 0 0 100px rgba(255,0,170,0.4); }
+    }
+
+    .hero p {
+      font-size: 1.5rem;
+      max-width: 680px;
+      color: var(--text-muted);
+      margin: 1.5rem auto 3rem;
+      line-height: 1.6;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 1rem 2.4rem;
+      font-size: 1.2rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 50px;
+      background: linear-gradient(90deg, #00d4ff, #a500ff);
+      color: white;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.4s;
+      box-shadow: 0 10px 30px rgba(0,212,255,0.3);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 50px rgba(0,212,255,0.5);
+    }
+
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%;
+      width: 50%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+      transition: 0.7s;
+    }
+
+    .btn:hover::before {
+      left: 100%;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 2.5rem;
+      max-width: 1400px;
+      margin: 6rem auto;
+      padding: 0 5%;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid rgba(0,240,255,0.15);
+      border-radius: 16px;
+      padding: 2.5rem;
+      backdrop-filter: blur(10px);
+      transition: all 0.4s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card:hover {
+      transform: translateY(-12px);
+      border-color: var(--accent);
+      box-shadow: 0 30px 70px rgba(0,240,255,0.18);
+    }
+
+    .card h3 {
+      font-size: 1.8rem;
+      margin-bottom: 1.2rem;
+      color: var(--accent);
+    }
+
+    footer {
+      text-align: center;
+      padding: 4rem 1rem 2rem;
+      color: var(--text-muted);
+      border-top: 1px solid rgba(0,240,255,0.1);
+    }
+
+    @media (max-width: 768px) {
+      nav { display: none; }
+      .hero h1 { font-size: 4.8rem; }
+      .hero p { font-size: 1.3rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="grid-bg"></div>
+
+<header id="header">
+  <div class="logo">NEON PULSE</div>
+  <nav>
+    <a href="#home" class="active">Home</a>
+    <a href="#features">Features</a>
+    <a href="#about">About</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <h1>Future is Now</h1>
+    <p>Experience tomorrow's interface today — clean, fast, glowing, built for 2026.</p>
+    <a href="#" class="btn">Get Started →</a>
+  </section>
+
+  <section class="cards" id="features">
+    <div class="card">
+      <h3>Lightning Fast</h3>
+      <p>60+ fps animations, zero layout thrashing, GPU-accelerated effects, minimal JavaScript bundle.</p>
+    </div>
+    <div class="card">
+      <h3>Neon Aesthetics</h3>
+      <p>Glassmorphism + neumorphism hybrid, dynamic gradients, bloom & glow effects that feel alive.</p>
+    </div>
+    <div class="card">
+      <h3>Responsive DNA</h3>
+      <p>Fluid typography, container queries ready, mobile-first mindset, works beautifully everywhere.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Made with curiosity • 2026</p>
+</footer>
+
+<script>
+  // Header scroll effect
+  window.addEventListener('scroll', () => {
+    const header = document.getElementById('header');
+    header.classList.toggle('scrolled', window.scrollY > 80);
+  });
+
+  // Active nav link (simple version)
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks  = document.querySelectorAll('nav a');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(section => {
+      const sectionTop = section.offsetTop - 200;
+      if (scrollY >= sectionTop) {
+        current = section.getAttribute('id');
+      }
+    });
+
+    navLinks.forEach(link => {
+      link.classList.remove('active');
+      if (link.getAttribute('href') === `#${current}`) {
+        link.classList.add('active');
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
